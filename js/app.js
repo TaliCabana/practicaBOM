@@ -21,5 +21,47 @@ const mostrarAlert = ()=>{
 }
 
 const btnEjecutarSetTimeout = document.querySelector('.btn-primary');
+const btnIniciarContador = document.querySelector('.btn-success');
+const btnDetenerContador = document.querySelector('.btn-danger');
+const textContador = document.querySelector('.fw-bold')
+let contador = 0;
+let idInterval;
+const fechaActual =  new Date()
+console.log(fechaActual)
+
+const opcionesFecha={
+   weekday: "long", // 'long' (ej. "lunes"), 'short' (ej. "lun"), 'narrow' (ej. "L")
+    year: "numeric", //'numeric' (ej. "2023"), '2-digit' (ej. "23")
+    month: "long", // 'numeric' (ej. "1"), '2-digit' (ej. "01"), 'long' (ej. "enero"), 'short' (ej. "ene"), 'narrow' (ej. "E")
+    day: "numeric", //'numeric' (ej. "3"), '2-digit' (ej. "03")
+}
+
+const fechaFormateada = fechaActual.toLocaleDateString(undefined, opcionesFecha)
+console.log(fechaFormateada)
+
 
 btnEjecutarSetTimeout.addEventListener('click', mostrarAlert)
+btnIniciarContador.addEventListener('click', ()=>{
+    //mostrar msj contador iniciado
+    console.log('Iniciamos el contador')
+    //mostrar el alert
+    const alertWarning = document.querySelector('.alert-warning')
+    alertWarning.classList.remove('d-none')
+    //desactivar el boton iniciar contador
+    btnIniciarContador.disabled = true
+    //activar el boton detener contador
+    btnDetenerContador.disabled = false
+    //comenzar a trabajar el contador
+
+    idInterval = setInterval( ()=>{
+        contador++;
+        textContador.textContent = contador
+    }, 1000)
+
+})
+
+btnDetenerContador.addEventListener('click', ()=>{
+    clearInterval(idInterval)
+    //desactivar el boton detener
+    //activar el iniciar contador
+})
